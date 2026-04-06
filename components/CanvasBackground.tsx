@@ -26,6 +26,13 @@ export interface SceneSettings {
   // ── Cover art ─────────────────────────────────────────────────────────────
   coverOpacity:    number;   // 0–1   default 0.65
   coverScale:      number;   // 0.3–2.5 default 1
+  // ── Scene selector ────────────────────────────────────────────────────────
+  sceneType:       'lights' | 'particles';
+  // ── Particle scene settings ───────────────────────────────────────────────
+  particleLifetime: number;  // 0.5–8  default 3
+  particleSize:     number;  // 1–30   default 10
+  particleSpeed:    number;  // 0.1–3  default 1
+  particleBloom:    number;  // 0–2    default 0.8
 }
 
 export const DEFAULT_SETTINGS: SceneSettings = {
@@ -45,6 +52,11 @@ export const DEFAULT_SETTINGS: SceneSettings = {
   showGlow:        true,
   coverOpacity:    0.65,
   coverScale:      1,
+  sceneType:       'lights',
+  particleLifetime: 3,
+  particleSize:    10,
+  particleSpeed:   1,
+  particleBloom:   0.8,
 };
 
 export interface CanvasBackgroundHandle {

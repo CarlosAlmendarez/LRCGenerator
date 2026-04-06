@@ -83,7 +83,49 @@ export default function SettingsPanel({ settings, format, onSettingsChange, onFo
       {open && (
         <div className="px-4 py-4 flex flex-col gap-5 bg-black/25">
 
-          {/* ── SpotLight — exact same params as Three.js example GUI ── */}
+          {/* ── Scene selector ── */}
+          <section className="flex flex-col gap-2">
+            <p className="text-[10px] font-bold tracking-widest uppercase text-white/40">Escena</p>
+            <div className="grid grid-cols-2 gap-1">
+              {(['lights', 'particles'] as const).map((type) => (
+                <button key={type} type="button" onClick={() => set({ sceneType: type })}
+                  className={`py-1.5 rounded-md text-[10px] font-medium transition-all
+                    ${settings.sceneType === type ? 'bg-indigo-600 text-white' : 'bg-white/5 text-white/45 hover:bg-white/10'}`}>
+                  {type === 'lights' ? '💡 Luces' : '✦ Partículas'}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          {/* ── Particle settings (visible only in particle scene) ── */}
+          {settings.sceneType === 'particles' && (
+            <section className="flex flex-col gap-3">
+              <p className="text-[10px] font-bold tracking-widest uppercase text-cyan-400">✦ Partículas</p>
+
+              <Slider label="Vida" value={settings.particleLifetime}
+                min={0.5} max={8} step={0.1}
+                display={`${settings.particleLifetime.toFixed(1)}s`}
+                onChange={(v) => set({ particleLifetime: v })} />
+
+              <Slider label="Tamaño" value={settings.particleSize}
+                min={1} max={30} step={0.5}
+                display={`${settings.particleSize.toFixed(1)}`}
+                onChange={(v) => set({ particleSize: v })} />
+
+              <Slider label="Velocidad" value={settings.particleSpeed}
+                min={0.1} max={3} step={0.05}
+                display={`${settings.particleSpeed.toFixed(2)}×`}
+                onChange={(v) => set({ particleSpeed: v })} />
+
+              <Slider label="Bloom" value={settings.particleBloom}
+                min={0} max={2} step={0.05}
+                display={`${settings.particleBloom.toFixed(2)}`}
+                onChange={(v) => set({ particleBloom: v })} />
+            </section>
+          )}
+
+          {/* ── Light sections — only visible in lights scene ── */}
+          {settings.sceneType !== 'particles' && (<>
           <section className="flex flex-col gap-3">
             <p className="text-[10px] font-bold tracking-widest uppercase text-yellow-400">💡 SpotLight</p>
 
@@ -183,6 +225,7 @@ export default function SettingsPanel({ settings, format, onSettingsChange, onFo
               min={0} max={10} step={0.1} display={`${settings.pointIntensity.toFixed(1)}`}
               onChange={(v) => set({ pointIntensity: v })} />
           </section>
+          </>)}
 
           {/* ── Cover Art ── */}
           <section className="flex flex-col gap-3">

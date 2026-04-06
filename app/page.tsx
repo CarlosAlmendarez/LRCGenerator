@@ -14,6 +14,11 @@ const CanvasBackground = dynamic(() => import('@/components/CanvasBackground'), 
   loading: () => <div className="w-full h-full bg-[#050505]" />,
 });
 
+const ParticleBackground = dynamic(() => import('@/components/ParticleBackground'), {
+  ssr: false,
+  loading: () => <div className="w-full h-full bg-[#14171a]" />,
+});
+
 export default function Home() {
   // ── Files ──────────────────────────────────────────────────────────────────
   const [audioFile, setAudioFile]   = useState<File | null>(null);
@@ -182,12 +187,16 @@ export default function Home() {
         {/* Canvas + overlays */}
         <div className="relative flex-1 overflow-hidden" style={{ minHeight: 0 }}>
           <div className="absolute inset-0">
-            <CanvasBackground
-              key={coverKey}
-              ref={canvasBgRef}
-              coverImageUrl={coverUrl}
-              settings={settings}
-            />
+            {settings.sceneType === 'particles' ? (
+              <ParticleBackground ref={canvasBgRef} settings={settings} />
+            ) : (
+              <CanvasBackground
+                key={coverKey}
+                ref={canvasBgRef}
+                coverImageUrl={coverUrl}
+                settings={settings}
+              />
+            )}
           </div>
 
           {/* HTML lyrics overlay (preview only — not captured in recording) */}

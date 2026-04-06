@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Three.js uses browser globals; exclude from server-side bundling
+  serverExternalPackages: ["three"],
 };
 
 export default nextConfig;
